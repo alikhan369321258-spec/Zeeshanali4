@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Portfolio - Zeeshan Ali (VIP)</title>
+<style>
+/* ================== VARIABLES ================== */
+:root{
+  --neon-left: #00bfff;
+  --neon-mid:  #2e86ff;
+  --neon-right:#6b7ce4;
+  --dark-bg-1: #020617;
+  --dark-bg-2: #081735;
+  --white:#ffffff;
+  --muted:#cfe8ff;
+  --card-glass: rgba(255,255,255,0.03);
+  --glass-strong: rgba(255,255,255,0.06);
+  --text-dark:#071123;
+  --success-green: #00ffb7;
+}
+
+/* Reset / base */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  background: linear-gradient(90deg, var(--dark-bg-1) 0%, var(--dark-bg-2) 40%, rgba(14,36,72,0.95) 75%, #e9f4ff 100%);
+  color:var(--white);
+  padding-bottom:80px;
+  transition: background 0.35s ease, color 0.35s ease;
+}
+
+/* Light mode overrides */
+body.light {
+  background: linear-gradient(90deg,#e9f4ff 0%, #d7ecff 40%, #cfe8ff 80%);
+  color: var(--text-dark);
+}
+
+/* =============== Layout & Sidebar =============== */
+.menu-toggle{
+  position:fixed; left:16px; top:14px; z-index:1400;
+  padding:8px 10px; border-radius:10px; cursor:pointer;
+  background:rgba(255,255,255,0.03); color:var(--white); font-weight:700;
+  border:1px solid rgba(255,255,255,0.04);
+  box-shadow:0 8px 30px rgba(46,86,255,0.06);
+}
+body.light .menu-toggle{ color:var(--text-dark); background:rgba(5,15,40,0.02); }
+
+.sidebar{
+  position:fixed; left:-64px; top:0; height:100%; width:64px; z-index:1300;
+  padding:18px 0; display:flex; flex-direction:column; align-items:center; gap:10px;
+  transition:left .28s cubic-bezier(.2,.9,.2,1);
+  background: linear-gradient(180deg, rgba(6,16,40,0.92), rgba(8,20,50,0.95));
+  border-right:1px solid rgba(255,255,255,0.02);
+  box-shadow: 10px 0 40px rgba(2,6,22,0.6);
+}
+.sidebar.active{ left:0; }
+.sidebar a{ width:46px; height:46px; display:flex; align-items:center; justify-content:center; border-radius:10px; color:rgba(200,190,255,0.95); text-decoration:none; font-weight:700; }
+.sidebar a:hover{ transform:translateX(6px); color:var(--neon-left); }
+.sidebar a.saad{ background: linear-gradient(90deg,var(--neon-mid),var(--neon-right)); color:var(--white); width:50px; height:50px; border-radius:12px; box-shadow:0 14px 40px rgba(46,86,255,0.14); }
+
+/* container */
+.container{ max-width:1180px; margin:0 auto; padding:36px 24px 120px; }
+
+/* header */
+.header{ text-align:center; margin-bottom:30px; position:relative; }
+.name-bubble{ display:inline-block; padding:8px 18px; border-radius:999px; font-weight:800; color:var(--white);
+  background: linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)); box-shadow:0 8px 30px rgba(46,86,255,0.05); letter-spacing:0.4px; }
+body.light .name-bubble{ color:var(--text-dark); background: linear-gradient(90deg, rgba(0,0,0,0.02), rgba(0,0,0,0.01)); }
+
+.title{ font-size:40px; margin:12px 0 8px; font-weight:900; color:var(--white); line-height:1.02; text-shadow:0 12px 40px rgba(46,86,255,0.06); }
+.title small{ display:block; font-weight:700; color:rgba(255,255,255,0.9); font-size:15px; margin-top:8px; }
+body.light .title{ color:var(--text-dark); text-shadow:none; }
+.lead{ max-width:880px; margin:10px auto 18px; color:rgba(255,255,255,0.88); }
+
+/* circular profile */
+.circular{ width:230px; height:230px; margin:18px auto; border-radius:50%; overflow:hidden; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)); border:6px solid rgba(255,255,255,0.06); box-shadow:0 30px 80px rgba(46,86,255,0.09); }
+.circular img{ width:100%; height:100%; object-fit:cover; border-radius:50%; }
+body.light .circular{ background:linear-gradient(135deg, rgba(0,0,0,0.02), rgba(0,0,0,0.01)); border:6px solid rgba(0,0,0,0.04); box-shadow:none; }
+
+/* buttons */
+.buttons{ margin-top:14px; }
+.btn{
+  display:inline-block; padding:12px 24px; border-radius:12px; margin:8px; font-weight:900; cursor:pointer; border:none; text-decoration:none;
+}
+.connect-btn{ background: linear-gradient(90deg,var(--neon-left),var(--neon-right)); color:#001233; box-shadow:0 20px 60px rgba(46,86,255,0.12); }
+.projects-btn{ background:#ffffff; color:var(--text-dark); border:1px solid rgba(46,86,255,0.12); box-shadow:0 8px 30px rgba(2,6,22,0.06); }
+body.light .projects-btn{ border-color: rgba(11,32,56,0.08); }
+
+/* sections */
+section{ margin:28px 0; }
+.card{
+  border-radius:16px; padding:22px; background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  box-shadow:0 18px 50px rgba(2,6,22,0.28); color:var(--white); position:relative;
+}
+.card.white{ background:#fff; color:var(--text-dark); box-shadow:0 18px 50px rgba(11,32,56,0.06); }
+
+/* headings */
+.sec-heading{ font-size:20px; font-weight:900; margin-bottom:12px; display:flex; align-items:center; gap:12px; }
+
+/* box items */
+.box{ display:flex; gap:18px; align-items:center; background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius:12px; padding:14px; margin:12px 0; position:relative; }
+.icon-circle{ width:84px; height:84px; min-width:84px; border-radius:50%; display:flex; align-items:center; justify-content:center; background: linear-gradient(135deg,var(--neon-left),var(--neon-right)); box-shadow:0 16px 50px rgba(46,86,255,0.12); color:#fff; font-size:30px; }
+.box h3{ margin:0 0 6px; font-size:18px; font-weight:900; color:var(--white); }
+.box p{ margin:0; color:rgba(255,255,255,0.86); }
+body.light .box{ background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(250,250,255,0.96)); color:var(--text-dark); }
+body.light .icon-circle{ box-shadow:none; color:#fff; }
+
+/* yellow VIP box */
+.yellow{ background: linear-gradient(135deg,#ffefc0,#fff8e6); color:var(--text-dark); }
+
+/* contact form */
+.form-row{ display:flex; gap:12px; margin-bottom:12px; }
+.field{ flex:1; }
+input[type="text"], input[type="email"], textarea{
+  width:100%; padding:12px; border-radius:10px; border:1px solid #e6eefc; background:#f7fbff; color:var(--text-dark); font-size:15px; box-sizing:border-box;
+}
+textarea{ min-height:160px; resize:vertical; }
+.send-btn{ padding:12px 18px; border-radius:10px; border:none; background: linear-gradient(90deg,var(--neon-left),var(--neon-right)); color:#001233; font-weight:900; cursor:pointer; box-shadow:0 18px 50px rgba(46,86,255,0.12); }
+
+/* success box */
+.success{ display:none; margin-top:12px; padding:14px; border-radius:10px; background: linear-gradient(90deg, rgba(0,255,150,0.12), rgba(0,255,150,0.06)); border:1px solid rgba(0,255,120,0.4); color:var(--success-green); font-weight:800; text-align:center; box-shadow:0 12px 30px rgba(0,255,150,0.06); }
+
+/* controls bar (music + theme + ai rotator small) */
+.controls{
+  position:fixed; right:18px; bottom:22px; z-index:1500; display:flex; gap:10px; align-items:center;
+}
+.ctrl-btn{
+  display:inline-flex; align-items:center; gap:8px; padding:10px 12px; border-radius:12px; cursor:pointer;
+  background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); color:var(--white); border:1px solid rgba(255,255,255,0.03); font-weight:700;
+  box-shadow:0 10px 30px rgba(2,6,22,0.4);
+}
+body.light .ctrl-btn{ color:var(--text-dark); background: rgba(0,0,0,0.02); border:1px solid rgba(0,0,0,0.04); box-shadow:none; }
+
+/* AI intro rotator style */
+.ai-rotator{ font-weight:800; font-size:15px; padding:8px 12px; border-radius:999px; background: linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)); color:var(--white); box-shadow:0 8px 30px rgba(46,86,255,0.05); }
+
+/* small adjustments for light mode for white cards visibility */
+body.light input[type="text"], body.light input[type="email"], body.light textarea{ background:#fff; color:var(--text-dark); border:1px solid rgba(11,32,56,0.06); }
+
+/* fade/appear control for scroll reveal - half-second speed */
+.reveal{ opacity:0; transform:translateY(10px); transition: opacity .5s ease, transform .5s ease; }
+.reveal.visible{ opacity:1; transform:translateY(0); }
+
+/* type-animation (header small words) */
+.typing { display:inline-block; font-weight:900; color:var(--neon-left); background:linear-gradient(90deg,var(--neon-left),var(--neon-right)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+
+/* responsive tweaks */
+@media(max-width:920px){
+  .container{ padding:24px 16px 120px; }
+  .circular{ width:170px; height:170px; }
+  .icon-circle{ width:64px; height:64px; min-width:64px; font-size:22px; }
+  .form-row{ flex-direction:column; }
+  .controls{ right:10px; bottom:10px; flex-direction:column; gap:8px; }
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR TOGGLE -->
+<div class="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('active')">☰</div>
+
+<!-- SIDEBAR -->
+<nav class="sidebar" id="sidebar">
+  <a class="saad" href="#saad" title="SAAD Cloud">SC</a>
+  <a href="#mission" title="Mission">M</a>
+  <a href="#projects" title="Projects">P</a>
+  <a href="#connect" title="Contact">C</a>
+</nav>
+
+<!-- MAIN CONTAINER -->
+<div class="container">
+
+  <!-- HEADER -->
+  <header class="header">
+    <span class="name-bubble reveal" id="nameBubble">Zeeshan Ali - CEO, Aicyro Solutions</span>
+
+    <h1 class="title reveal">AI/ML Engineer
+      <small id="typedSmall"><span class="typing" id="typingText">SaaS & Cloud Architect</span></small>
+    </h1>
+
+    <p class="lead reveal" id="leadText">Cybersecurity Advocate | Building AI-driven products that scale, innovate, and secure the digital future.</p>
+
+    <div class="circular reveal">
+      <img src="https://i.postimg.cc/0z3dwcmS/your-image.jpg" alt="Profile image">
+    </div>
+
+    <div class="buttons reveal">
+      <a class="btn connect-btn" id="mailtoBtn" href="#">Let's Connect</a>
+      <a class="btn projects-btn" href="#projects">View Projects</a>
+    </div>
+  </header>
+
+  <!-- MISSION -->
+  <section id="mission" class="card reveal">
+    <div class="sec-heading">My Mission</div>
+    <p>To design and deliver AI-powered and cloud-scalable solutions that integrate innovation, performance, and cybersecurity — ensuring every product thrives under speed, compliance, and reliability.</p>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="card reveal">
+    <div class="sec-heading">About Me</div>
+    <p style="max-width:920px;">Zeeshan Ali founded Aicyro Solutions to empower global businesses to innovate faster, safer, and smarter. Full Stack & AI/ML Engineer building SaaS platforms, AI-powered apps, and secure cloud-native products.</p>
+  </section>
+
+  <!-- STATS / SPECIAL BOXES -->
+  <section id="stats" class="card reveal">
+    <div class="sec-heading">Stats & Highlights</div>
+
+    <div class="box">
+      <div class="icon-circle" aria-hidden="true">
+        <!-- Clock -->
+        <svg viewBox="0 0 24 24" width="36" height="36" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="8.5" stroke="white" stroke-width="1.6"/><path d="M12 7v5l4 2" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="body">
+        <h3>7+ Years Experience</h3>
+        <p>Hands-on experience delivering production-ready SaaS, AI and cloud systems.</p>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="icon-circle" aria-hidden="true">
+        <!-- Briefcase -->
+        <svg viewBox="0 0 24 24" width="36" height="36" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 7.5h18v9A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5v-9z" stroke="white" stroke-width="1.6"/><path d="M8 7.5V6.2A2.2 2.2 0 0 1 10.2 4h3.6A2.2 2.2 0 0 1 16 6.2V7.5" stroke="white" stroke-width="1.6"/></svg>
+      </div>
+      <div class="body">
+        <h3>100+ Projects Delivered</h3>
+        <p>SaaS platforms, ML APIs, real-time systems delivered worldwide.</p>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="icon-circle" aria-hidden="true">
+        <!-- Message -->
+        <svg viewBox="0 0 24 24" width="36" height="36" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="white" stroke-width="1.6"/></svg>
+      </div>
+      <div class="body">
+        <h3>Worldwide Clients</h3>
+        <p>Working with businesses across regions — trusted partnerships and ongoing support.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- YELLOW VIP -->
+  <section class="card yellow reveal">
+    <div class="sec-heading" style="color:var(--text-dark)">Yellow Scroll</div>
+    <p style="color:var(--text-dark)">This is a custom highlight area — VIP announcements, launch notes, or special promos. <strong>VIP</strong></p>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="card reveal">
+    <div class="sec-heading">Experience</div>
+    <div style="display:flex;gap:16px;align-items:flex-start;">
+      <div class="icon-circle" style="width:72px;height:72px;min-width:72px;">
+        <svg viewBox="0 0 24 24" width="34" height="34" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3l7 3v5c0 5-3.58 9.74-7 11-3.42-1.26-7-6-7-11V6l7-3z" stroke="white" stroke-width="1.4"/></svg>
+      </div>
+      <div>
+        <h3 style="margin:0 0 6px;font-size:18px;">Founder & CEO — Aicyro Solutions</h3>
+        <p style="margin:0;color:rgba(255,255,255,0.86)">Delivering scalable SaaS, AI/ML, and Cloud Security solutions for businesses worldwide — merging innovation with compliance and speed.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HIGHLIGHTS -->
+  <section id="highlights" class="card reveal">
+    <div class="sec-heading">Recent Highlights</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;">
+      <article style="background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:14px; border-radius:12px;">
+        <h3 style="margin:0 0 8px;">Dubai Startup MVP</h3>
+        <p style="margin:0 0 8px;color:rgba(255,255,255,0.86);">Built & launched a complete MVP in just <strong>40 days</strong> — rapid SaaS/Cloud delivery.</p>
+        <img class="corner-logo" src="https://i.postimg.cc/0z3dwcmS/your-image.jpg" alt="logo" style="opacity:.12;width:56px;height:56px;border-radius:50%">
+      </article>
+
+      <article style="background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:14px; border-radius:12px;">
+        <h3 style="margin:0 0 8px;">ArtMorph</h3>
+        <p style="margin:0 0 8px;color:rgba(255,255,255,0.86);">Real-time AI video style transfer API with cutting-edge ML models.</p>
+        <img class="corner-logo" src="https://i.postimg.cc/0z3dwcmS/your-image.jpg" alt="logo" style="opacity:.12;width:56px;height:56px;border-radius:50%">
+      </article>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="card reveal">
+    <div class="sec-heading">Skills & Expertise</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
+      <div style="background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:12px; border-radius:10px;">
+        <h3 style="margin:0 0 6px;">AI / ML</h3>
+        <p style="margin:0;">Building intelligent systems with TensorFlow and modern deep learning architectures.</p>
+      </div>
+      <div style="background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:12px; border-radius:10px;">
+        <h3 style="margin:0 0 6px;">Cloud & SaaS</h3>
+        <p style="margin:0;">Designing scalable, fault-tolerant SaaS infrastructures using AWS, GCP, and Kubernetes.</p>
+      </div>
+      <div style="background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:12px; border-radius:10px;">
+        <h3 style="margin:0 0 6px;">Cybersecurity</h3>
+        <p style="margin:0;">Embedding Zero Trust, compliance, and proactive threat detection.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS (white) -->
+  <section id="projects" class="card white reveal">
+    <div class="sec-heading" style="color:var(--text-dark)">Projects / Products</div>
+    <p style="color:var(--text-dark);max-width:900px;">AI-driven SaaS and scalable cloud architectures designed for performance, reliability, and speed. Highlighted projects include API platforms, realtime ML engines, and secure cloud-native systems.</p>
+  </section>
+
+  <!-- CONNECT / CONTACT (white) - kept visible but send opens mail app -->
+  <section id="connect" class="card white reveal">
+    <div class="sec-heading" style="color:var(--text-dark)">Let's Connect</div>
+    <p style="color:var(--text-dark);max-width:900px;">Have a project or idea? Use the form and when you click <strong>Send Message</strong> your email client will open with a pre-filled message (so you send directly from your mailbox).</p>
+
+    <!-- CONTACT FORM (but instead of submitting to a backend, we open mailto:) -->
+    <form id="contactForm" class="contact-form" onsubmit="openMailClient(event)">
+      <input type="hidden" name="_dummy" value="true">
+      <div class="form-row">
+        <div class="field"><input id="cf_name" name="name" type="text" placeholder="Your Name" required></div>
+        <div class="field"><input id="cf_email" name="email" type="email" placeholder="Your Email" required></div>
+      </div>
+
+      <textarea id="cf_message" name="message" placeholder="Tell me about your project..." required></textarea>
+
+      <div style="margin-top:12px; display:flex; gap:12px; align-items:center;">
+        <button class="send-btn" type="submit">Send Message</button>
+        <button type="button" class="send-btn" id="mailtoDirect" title="Open mail app to send directly" style="background:linear-gradient(90deg,#fff,#fff); color:#001233; box-shadow:0 8px 30px rgba(0,0,0,0.06);">Open Mail App</button>
+      </div>
+      <div class="success" id="successBox">✅ Mail client opened — complete and send the email from your mailbox.</div>
+    </form>
+  </section>
+
+  <footer style="text-align:center;padding:26px 0;color:rgba(255,255,255,0.6);font-size:14px;">
+    Built with ♥ by Zeeshan Ali — © 2025 All rights reserved.
+  </footer>
+
+</div>
+
+<!-- CONTROLS (AI rotator + music + theme toggle) -->
+<div class="controls" aria-hidden="false">
+  <div class="ai-rotator" id="aiRotator">Creating Ideas 💡</div>
+  <div class="ctrl-btn" id="musicToggle" title="Play / Pause background pad">🔊 Music</div>
+  <div class="ctrl-btn" id="themeToggle" title="Toggle Dark / Light">🌙 / ☀️</div>
+</div>
+
+<script>
+/* ================== Utilities & Setup ================== */
+
+/* Reveal on scroll with half-second transitions */
+(function(){
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, {threshold: 0.12});
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+})();
+
+/* ================ Half-second type animation for header small text ================ */
+/* We'll implement a fast rotating small word animation (0.5s per word transition feel) */
+(function(){
+  const words = [
+    "SaaS & Cloud Architect",
+    "Cybersecurity Advocate",
+    "AI / ML Engineer",
+    "Full Stack Creator",
+    "Building Scalable Products"
+  ];
+  const el = document.getElementById('typingText');
+  let idx = 0;
+  // Quick fade out/in with 500ms
+  setInterval(()=>{
+    el.style.transition = 'opacity .25s ease, transform .25s ease';
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(-6px)';
+    setTimeout(()=>{
+      idx = (idx+1) % words.length;
+      el.textContent = words[idx];
+      el.style.opacity = '1';
+      el.style.transform = 'translateY(0)';
+    }, 260);
+  }, 2000); // every 2s change; transitions are quick (0.25s) so looks snappy
+})();
+
+/* ================ AI Intro Rotator (5 lines) ================ */
+(function(){
+  const lines = [
+    "Creating Ideas 💡",
+    "Turning Concepts into Code ⚙️",
+    "Designing Secure Cloud Systems ☁️",
+    "Ship Fast, Scale Safely 🚀",
+    "Bringing AI to Production 🧠"
+  ];
+  const el = document.getElementById('aiRotator');
+  let i = 0;
+  setInterval(()=>{
+    // fade small
+    el.style.transition = 'opacity .35s ease';
+    el.style.opacity = '0';
+    setTimeout(()=> {
+      i = (i+1) % lines.length;
+      el.textContent = lines[i];
+      el.style.opacity = '1';
+    }, 360);
+  }, 3500);
+})();
+
+/* ================ Theme Toggle (dark/light) saved in localStorage ================ */
+(function(){
+  const themeBtn = document.getElementById('themeToggle');
+  const body = document.body;
+  const key = 'zeeshan_theme';
+  function applyTheme(t){
+    if(t==='light') body.classList.add('light');
+    else body.classList.remove('light');
+    localStorage.setItem(key, t);
+  }
+  themeBtn.addEventListener('click', ()=> {
+    const current = localStorage.getItem(key) === 'light' ? 'light' : 'dark';
+    const next = current === 'light' ? 'dark' : 'light';
+    applyTheme(next);
+  });
+  // init
+  const stored = localStorage.getItem(key) || 'dark';
+  applyTheme(stored);
+})();
+
+/* ================ Background Music via WebAudio (gentle pad) ================ */
+(function(){
+  // We generate a gentle ambient pad using WebAudio - no external file required.
+  let audioCtx = null;
+  let gainNode, osc1, osc2, lfo;
+  let isPlaying = false;
+  const btn = document.getElementById('musicToggle');
+
+  function startPad(){
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    gainNode = audioCtx.createGain();
+    gainNode.gain.value = 0.02; // very low volume
+    gainNode.connect(audioCtx.destination);
+
+    // Two detuned oscillators for a pad-ish sound
+    osc1 = audioCtx.createOscillator();
+    osc2 = audioCtx.createOscillator();
+    osc1.type = 'sine';
+    osc2.type = 'sine';
+    osc1.frequency.setValueAtTime(110, audioCtx.currentTime); // low A2-ish
+    osc2.frequency.setValueAtTime(132, audioCtx.currentTime); // slightly detuned
+
+    // small filter to soften
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.value = 600;
+
+    // gentle amplitude LFO for movement
+    lfo = audioCtx.createOscillator();
+    const lfoGain = audioCtx.createGain();
+    lfoGain.gain.value = 0.02;
+    lfo.frequency.value = 0.08; // slow wobble
+
+    lfo.connect(lfoGain);
+    lfoGain.connect(gainNode.gain);
+
+    osc1.connect(filter);
+    osc2.connect(filter);
+    filter.connect(gainNode);
+
+    osc1.start();
+    osc2.start();
+    lfo.start();
+  }
+
+  function stopPad(){
+    try {
+      if(osc1) osc1.stop();
+      if(osc2) osc2.stop();
+      if(lfo) lfo.stop();
+      if(audioCtx) audioCtx.close();
+    } catch(e){}
+    audioCtx = null; osc1 = null; osc2 = null; lfo = null; gainNode = null;
+  }
+
+  btn.addEventListener('click', ()=>{
+    if(!isPlaying){
+      startPad();
+      isPlaying = true;
+      btn.classList.add('active');
+      btn.textContent = '🔊 Music: ON';
+    } else {
+      stopPad();
+      isPlaying = false;
+      btn.classList.remove('active');
+      btn.textContent = '🔇 Music: OFF';
+    }
+  });
+
+  // initial label
+  btn.textContent = '🔇 Music: OFF';
+})();
+
+<!-- Music Player -->
+<audio id="bgMusic" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+
+<!-- Music Control Button -->
+<button id="musicBtn" style="position:fixed;bottom:20px;right:20px;padding:12px 18px;border-radius:12px;background:linear-gradient(90deg,#00bfff,#6b7ce4);color:#fff;border:none;cursor:pointer;z-index:1000;">
+  🔊 Play Music
+</button>
+/* ================ Mailto behavior: open user's mail app with prefilled content ================ */
+(function(){
+  const mailBtn = document.getElementById('mailtoBtn');
+  const mailDirect = document.getElementById('mailtoDirect');
+  const form = document.getElementById('contactForm');
+  const success = document.getElementById('successBox');
+
+  function openMailWithData(name, email, message){
+    const to = 'zeeshan786saith@gmail.com';
+    const subject = encodeURIComponent(`Portfolio enquiry from ${name || email}`);
+    const bodyLines = [
+      `Name: ${name || ''}`,
+      `Email: ${email || ''}`,
+      '',
+      'Message:',
+      message || ''
+    ];
+    const body = encodeURIComponent(bodyLines.join('\n'));
+    const mailto = `mailto:${to}?subject=${subject}&body=${body}`;
+    // open mail client
+    window.location.href = mailto;
+    // show success box (indicates mailto opened)
+    showSuccess();
+  }
+
+  function showSuccess(){
+    success.style.display = 'block';
+    success.style.opacity = '1';
+    // auto-hide after 3s
+    setTimeout(()=> {
+      success.style.transition = 'opacity .45s ease';
+      success.style.opacity = '0';
+      setTimeout(()=> { success.style.display = 'none'; success.style.opacity = '1'; }, 500);
+    }, 3000);
+  }
+
+  // when main Connect button clicked, scroll to contact section
+  mailBtn.addEventListener('click', function(e){
+    e.preventDefault();
+    document.getElementById('connect').scrollIntoView({behavior:'smooth', block:'center'});
+    // focus name input for convenience
+    setTimeout(()=> document.getElementById('cf_name').focus(), 700);
+  });
+
+  // mailtoDirect button opens mail app empty (or with subject)
+  mailDirect.addEventListener('click', ()=>{
+    const sampleSubject = encodeURIComponent('Quick enquiry - Portfolio');
+    window.location.href = `mailto:zeeshan786saith@gmail.com?subject=${sampleSubject}`;
+  });
+
+  // form submit behavior - instead of POST, open mailto with filled data
+  window.openMailClient = function(evt){
+    evt.preventDefault();
+    const name = document.getElementById('cf_name').value.trim();
+    const email = document.getElementById('cf_email').value.trim();
+    const message = document.getElementById('cf_message').value.trim();
+    if(!name || !email || !message){
+      alert('Please fill name, email and message before sending.');
+      return;
+    }
+    openMailWithData(name, email, message);
+  };
+})();
+
+/* ================ AI: optional enhancement placeholders ================ */
+/* If later you want to add: - share to LinkedIn button, - analytics, or - prefetch blog posts,
+   we can add those APIs here. For now these are placeholders. */
+
+</script>
+</body>
+</html>
